@@ -53,4 +53,5 @@ Bash
 http://localhost:8080
 
 👨‍💻 Autor
+
 Desenvolvido por Daniel (@PeixeDev2).
