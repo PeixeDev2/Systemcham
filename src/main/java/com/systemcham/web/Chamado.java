@@ -1,5 +1,6 @@
-public class Chamado {
+package com.systemcham.web;
 
+public class Chamado {
 
     private String solicitante;
     private String relato;
@@ -12,6 +13,22 @@ public class Chamado {
     private int id;
     private String titulo;
 
+
+    public Chamado(){
+
+    }
+
+
+    public Chamado(int id, String titulo, String solicitante, String relato, String dataChamado, String urgencia){
+        this.status="ABERTO";
+        this.id=id;
+        this.titulo=titulo;
+        this.solicitante=solicitante;
+        this.relato=relato;
+        this.dataChamado=dataChamado;
+        this.urgencia=urgencia;
+
+    }
     public int getId() {
         return id;
     }
@@ -76,31 +93,12 @@ public class Chamado {
         this.titulo = titulo;
     }
 
-    public Chamado(int id, String titulo, String solicitante, String relato, String dataChamado, String urgencia){
-    this.status="ABERTO";
-    this.id=id;
-    this.titulo=titulo;
-    this.solicitante=solicitante;
-    this.relato=relato;
-    this.dataChamado=dataChamado;
-    this.urgencia=urgencia;
-
-}
-public void fecharChamado(String resposta){
-        this.resposta=resposta;
-        this.status="FECHADO";
-}
-public  String getStatus(){
+    public String getStatus() {
         return status;
-}
-public void verfificarTriagem(){
-        if ("ALTA".equalsIgnoreCase(urgencia)){
-            System.out.println("Ticket " + getId() + " deve ser encaminhado com urgencia para o Suporte Nivel 2!");
-        } else if ("MEDIA".equalsIgnoreCase(urgencia)) {
-            System.out.println("Ticket " + getId() + " deve ir para a fila prioritária!");
-        }else {
-            System.out.println("Ticket " + getId() + " deve ir para fila padrão!");
-        }
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 }
 
-}
