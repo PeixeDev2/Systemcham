@@ -1,47 +1,44 @@
 package com.systemcham.web;
-import java.util.ArrayList;
+
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 @Service
 public class GerenciadorChamados {
 
-    private final List<Chamado> chamados = new ArrayList<>();
-    private int proximoId = 1;
+    private final ChamadoRepository repository;
 
+    public GerenciadorChamados(ChamadoRepository repository) {
+        this.repository = repository;
+    }
 
     public List<Chamado> listarChamados() {
-        List<Chamado> abertos = new ArrayList<>();
-        for (Chamado c : this.chamados) {
-            if ("ABERTO".equalsIgnoreCase(c.getStatus())) {
-                abertos.add(c);
-            }
-        }
-        return chamados;
+        return repository.findAll();
     }
 
-    public Chamado abrirChamado(String titulo,String solicitante,String relato,String dataChamado,String urgencia){
-        Chamado novoChamado = new Chamado(this.proximoId++,titulo,solicitante,relato,dataChamado,urgencia);
-        this.chamados.add(novoChamado);
-        return novoChamado;
-
+    public Chamado abrirChamado(String titulo, String solicitante, String relato, String dataChamado, String urgencia) {
+        Chamado novoChamado = new Chamado(0, titulo, solicitante, relato, dataChamado, urgencia);
+        return repository.save(novoChamado);
     }
 
-    public Chamado fecharChamado(int id, String resposta){
-        for (Chamado c: this.chamados){
-            if (c.getId() == id){
-                c.setResposta(resposta);
-                c.setStatus("FECHADO");
-                return c;
-            }
+    public Chamado fecharChamado(int id, String resposta) {
+        Optional<Chamado> optional = repository.findById(id);
+        if (optional.isPresent()) {
+            Chamado c = optional.get();
+            c.setResposta(resposta);
+            c.setStatus("FECHADO");
+            return repository.save(c);
         }
         return null;
     }
-    public boolean deletarChamado(int id){
-        return this.chamados.removeIf(c -> c.getId() == id);
 
+    public boolean deletarChamado(int id) {
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return true;
+        }
+        return false;
     }
-
 }
-

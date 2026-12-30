@@ -1,5 +1,7 @@
 package com.systemcham.web;
-
+import jakarta.persistence.*;
+@Entity
+@Table(name = "chamados")
 public class Chamado {
 
     private String solicitante;
@@ -10,9 +12,10 @@ public class Chamado {
     private String resposta;
     private String status;
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String titulo;
-
 
     public Chamado(){
 
